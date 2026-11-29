@@ -501,18 +501,30 @@ function active(){ return Object.keys(S.cs).filter(function(id){ return !S.cs[id
 function anyCase(r){ var a = active(), mine = a.filter(function(id){ return CASES[id].roles.indexOf(r) >= 0; }); var l = mine.length ? mine : a; return l.length ? l[Math.floor(Math.random()*l.length)] : null; }
 function bump(cid, v, d){ if (!cid) return ""; var s = S.cs[cid]; s[v] = clamp(s[v]+d, 0, 10); return " Im Fall «"+CASES[cid].title+"»: "+({b:"Belastung "+CASES[cid].kid, k:"Klima", e:"Vertrauen der Eltern"}[v])+" "+(d>0?"+":"")+d+"."; }
 var EV = [
- {t:"Krankheitsvertretung", x:"Eine Kollegin ist krank, du übernimmst zwei Lektionen.", th:"praevention", f:function(r){ addT(r,-1); return "−1 ⏱ diese Woche."; }},
- {t:"Frau Caduff hat Zeit", x:"Die Schulsozialarbeiterin bietet dir spontan ein Gespräch an.", th:"intervention", f:function(r){ addT(r,1); return "+1 ⏱ diese Woche."; }},
- {t:"Elternabend vorbereiten", x:"Präsentation, Einladungen, Stühle stellen: Der Elternabend kostet Zeit, stärkt aber das Vertrauen.", th:"eltern", f:function(r){ addT(r,-1); return "−1 ⏱." + bump(anyCase(r),"e",1); }},
- {t:"Weiterbildung No Blame Approach", x:"Ein Nachmittag Weiterbildung im Team. Du gehst mit neuen Ideen nach Hause.", th:"nba", f:function(r){ addT(r,1); return "+1 ⏱ diese Woche."; }},
- {t:"Der Drucker streikt", x:"Eine Stunde Kopierraum statt Vorbereitung.", th:"faktoren", f:function(r){ addT(r,-1); return "−1 ⏱ diese Woche."; }},
- {t:"Teamsitzung zu Pausenregeln", x:"Das Kollegium einigt sich auf gemeinsame Regeln und gleiche Reaktionen auf dem Pausenplatz.", th:"praevention", f:function(){ var o = ""; active().forEach(function(id){ o += bump(id,"k",1); }); return o ? o.trim() : "Keine laufenden Fälle."; }},
- {t:"Klassenrat", x:"Im Klassenrat bringen die Kinder eigene Ideen für ein besseres Miteinander ein.", th:"programme", f:function(r){ return bump(anyCase(r),"k",1).trim() || "Kein laufender Fall betroffen."; }},
- {t:"Gerücht im Elternchat", x:"Im Elternchat macht ein Gerücht die Runde. Mehrere Eltern sind verunsichert.", th:"eltern", f:function(r){ return bump(anyCase(r),"e",-1).trim() || "Zum Glück ohne Folgen."; }},
- {t:"Schulhausfest", x:"Beim Schulhausfest mischen sich die Klassen. Ältere helfen Jüngeren beim Seilziehen.", th:"rollen", f:function(r){ return bump(anyCase(r),"b",-1).trim() || "Alle hatten Spass."; }},
- {t:"Pausenaufsicht im Regen", x:"Du schaust genau hin und gibst deine Beobachtungen ans Team weiter.", th:"prozess", f:function(){ var m = active().filter(function(id){ return S.cs[id].mk; }); if (!m.length) return "Heute ist alles ruhig."; var id = m[0]; S.cs[id].mk.exp++; return "Die Frist im Fall «"+CASES[id].title+"» verlängert sich um 1 Woche."; }},
- {t:"Statistik für die Schulleitung", x:"Die Schulleitung braucht bis morgen Zahlen zu Absenzen.", th:"faktoren", f:function(r){ addT(r,-1); return "−1 ⏱ diese Woche."; }},
- {t:"Ein Kind kommt auf dich zu", x:"Ein Kind erzählt dir leise, was es auf dem Pausenplatz beobachtet hat. Verteidigende brauchen Erwachsene, die zuhören.", th:"rollen", f:function(r){ return bump(anyCase(r),"b",-1).trim() || "Du hörst gut zu."; }}
+ {t:"Krankheitsvertretung", x:"Eine Kollegin ist krank, du übernimmst ihre Klasse. In der Pause siehst du, wie zwei Kinder ein drittes immer wieder vom Spiel ausschliessen.", q:"Welches Merkmal spricht am deutlichsten dafür, dass es Mobbing und nicht ein Konflikt ist?", o:["Es passiert wiederholt, und die betroffene Seite ist unterlegen.","Die Kinder streiten laut und werden dabei richtig wütend aufeinander.","Es geht um ein Spielzeug.","Alle beteiligten Kinder sind gleich alt und in derselben Klasse."], ex:"Mobbing ist einseitig, wiederholt und beruht auf einem Kräfteungleichgewicht. Konflikte sind wechselseitig und auf Augenhöhe.", th:"mobbing",
+  ok:function(){ return "Du gibst deine Beobachtung gezielt an die Klassenlehrperson weiter. Die Vertretung kostet dich keine zusätzliche Zeit."; }, no:function(r){ addT(r,-1); return "Die Vertretung kostet dich 1 ⏱."; }},
+ {t:"Frau Caduff hat Zeit", x:"Die Schulsozialarbeiterin bietet dir spontan ein Gespräch an und fragt, wann Lehrpersonen sie beiziehen sollten.", q:"Wann ziehen Lehrpersonen die Schulsozialarbeit bei?", o:["Früh, sobald ein Verdacht besteht und die eigenen Grenzen erreicht sind.","Erst, wenn die Eltern es ausdrücklich verlangen.","Nie, Mobbing ist allein Sache der Klassenlehrperson, sonst wirkt sie überfordert.","Erst nach einer Anzeige."], ex:"Lehrpersonen kennen ihre Grenzen und ziehen früh die Schulsozialarbeit bei (Walker et al., 2026).", th:"intervention",
+  ok:function(r){ addT(r,1); return "+1 ⏱ diese Woche."; }, no:function(){ return "Kein Bonus. Das Gespräch bleibt kurz."; }},
+ {t:"Elternabend", x:"Am Elternabend fragt ein Vater: «Was sollen wir tun, wenn unser Kind gemobbt wird?»", q:"Was rätst du den Eltern?", o:["Ruhig zuhören, Vorfälle notieren und früh mit der Lehrperson reden.","Die Eltern der mobbenden Kinder direkt anrufen und zur Rede stellen, damit sie es endlich wissen.","Dem Kind sagen, es solle zurückschlagen.","Abwarten, das hört von selbst auf."], ex:"Eltern sollen die andere Seite nicht selbst konfrontieren, sonst wird das Mobbing meist schlimmer (Jannan, 2010).", th:"eltern",
+  ok:function(r){ return bump(anyCase(r),"e",1).trim() || "Die Eltern fühlen sich gut informiert."; }, no:function(r){ return bump(anyCase(r),"e",-1).trim() || "Die Eltern gehen verunsichert nach Hause."; }},
+ {t:"Weiterbildung No Blame Approach", x:"Ein Nachmittag Weiterbildung im Team. Zum Schluss gibt es ein kurzes Quiz.", q:"Welche Rolle haben die mobbenden Kinder im No Blame Approach?", o:["Sie gehören zur Unterstützungsgruppe und suchen mit nach Lösungen.","Sie werden zuerst einzeln gefragt, warum sie gemobbt haben, und müssen sich entschuldigen.","Sie werden aus der Gruppe ausgeschlossen.","Sie bekommen eine Strafe."], ex:"Die Unterstützungsgruppe besteht aus Mobbenden und hilfsbereiten Kindern, ohne Schuldzuweisung und ohne Warum-Fragen (Blum & Beck, 2019).", th:"nba",
+  ok:function(r){ addT(r,1); return "+1 ⏱ diese Woche."; }, no:function(){ return "Kein Bonus. Lies das Theorie-Kärtchen nochmals nach."; }},
+ {t:"Gespräch am Kopierer", x:"Der Drucker streikt. Am Kopierer erzählt dir eine Kollegin, ein Kind habe gesagt, das ständige Wegnehmen der Mütze sei «doch nur Spass».", q:"Wie ist «Das war doch nur Spass» bei wiederholtem Plagen einzuordnen?", o:["Oft als Relativierung: Entscheidend ist, wie es das betroffene Kind erlebt.","Es war harmlos.","Beide Seiten haben freiwillig mitgemacht und dabei die Rollen gewechselt.","Mensch muss nichts tun."], ex:"Einvernehmlich ist ein Spiel nur, wenn beide freiwillig mitmachen, die Rollen wechseln und lachen. «Nur Spass» ist eine typische Relativierung.", th:"prozess",
+  ok:function(){ return "Ein gutes Gespräch, die Wartezeit war nicht verloren."; }, no:function(r){ addT(r,-1); return "Die Stunde am Kopierer kostet dich 1 ⏱."; }},
+ {t:"Teamsitzung zu Pausenregeln", x:"Das Kollegium bespricht, wie es auf dem Pausenplatz reagieren will.", q:"Was meint Alsaker mit der Strategie «Zusammenstehen»?", o:["Kollegium, Schulleitung und Eltern ziehen am gleichen Strick.","Die Kinder sollen bei Streit zusammenhalten und sich gegenseitig helfen.","Mehr Pausenaufsicht.","Alle Klassen haben gleichzeitig Pause."], ex:"Gleiche Reaktionen aller Erwachsenen geben Kindern Halt (Alsaker, 2012, nach Schubarth, 2020).", th:"intervention",
+  ok:function(){ var o = ""; active().forEach(function(id){ o += bump(id,"k",1); }); return o ? o.trim() : "Ihr seid euch einig."; }, no:function(){ return "Die Sitzung endet ohne gemeinsame Abmachung."; }},
+ {t:"Klassenrat", x:"In deiner Klasse steht der wöchentliche Klassenrat an.", q:"Was ist ein Klassenrat?", o:["Eine regelmässige Versammlung, in der die Klasse Anliegen bespricht und gemeinsam Lösungen sucht.","Ein Gremium von Lehrpersonen, das über Strafen entscheidet.","Ein Elternrat.","Ein Wettbewerb um die beste Klasse des Schulhauses mit Preisen am Ende des Jahres."], ex:"Im Klassenrat bringen Kinder eigene Ideen für ein besseres Miteinander ein und überprüfen Regeln (Schubarth, 2020).", th:"programme",
+  ok:function(r){ return bump(anyCase(r),"k",1).trim() || "Die Kinder bringen gute Ideen ein."; }, no:function(){ return "Der Klassenrat verläuft ohne Ergebnis."; }},
+ {t:"Gerücht im Elternchat", x:"Im Elternchat macht ein Gerücht über einen Vorfall die Runde. Mehrere Eltern sind verunsichert.", q:"Wie reagiert die Schule am besten?", o:["Kurz und sachlich informieren, ohne Namen zu nennen, und Gespräche anbieten.","Gar nicht, das ist Privatsache.","Im Chat die Namen der beteiligten Kinder nennen, damit alle Eltern Bescheid wissen.","Den Eltern das Schreiben im Chat verbieten."], ex:"Laufend und sachlich informieren schafft Vertrauen; Namen gehören nicht in einen Gruppenchat.", th:"eltern",
+  ok:function(){ return "Die Lage beruhigt sich, das Vertrauen bleibt."; }, no:function(r){ return bump(anyCase(r),"e",-1).trim() || "Die Unruhe wächst."; }},
+ {t:"Schulhausfest", x:"Beim Schulhausfest mischen sich die Klassen. Ältere helfen Jüngeren beim Seilziehen.", q:"Warum stärken Götti- oder Patensysteme jüngere Kinder?", o:["Ältere Kinder stehen ihnen zur Seite und werden so zu Verteidigenden.","Weil die Älteren dann die Pausenaufsicht übernehmen und so die Lehrpersonen entlasten.","Weil die Jüngeren so schneller selbständig werden.","Gar nicht."], ex:"Ein älteres Kind steht einem jüngeren zur Seite; aus Zuschauenden werden Verteidigende (Hauser et al., 2009).", th:"rollen",
+  ok:function(r){ return bump(anyCase(r),"b",-1).trim() || "Alle hatten Spass."; }, no:function(){ return "Ein schönes Fest, aber ohne Wirkung auf eure Fälle."; }},
+ {t:"Pausenaufsicht im Regen", x:"Bei Regen drängen sich alle unter dem Vordach. Du schaust genau hin.", q:"Warum ist genaues Beobachten in der Testphase so wichtig?", o:["Weil Betroffene sich oft spät anvertrauen und Prävention jetzt am stärksten wirkt.","Weil mensch so die Schuldigen für eine Strafe findet.","Weil es in der Testphase noch keine Betroffenen gibt.","Weil die Schulleitung jede Woche einen schriftlichen Bericht über alle Pausen verlangt."], ex:"In der Testphase wirkt Prävention am stärksten; später braucht es Intervention (Schubarth, 2020).", th:"prozess",
+  ok:function(){ var m = active().filter(function(id){ return S.cs[id].mk; }); if (!m.length) return "Heute ist alles ruhig."; S.cs[m[0]].mk.exp++; return "Du gibst deine Beobachtungen weiter: Die Frist im Fall «"+CASES[m[0]].title+"» verlängert sich um 1 Woche."; }, no:function(){ return "Dir entgeht, was unter dem Vordach passiert."; }},
+ {t:"Statistik für die Schulleitung", x:"Die Schulleitung möchte bis morgen wissen, was in der Forschung über die Häufigkeit von Mobbing bekannt ist.", q:"Welche Faktoren beeinflussen laut Jannan (2010) die Häufigkeit von Mobbing kaum?", o:["Klassengrösse, Herkunft sowie Stadt oder Land","Klassenklima und Schulkultur","die Haltung und die Regeln, die das Kollegium gemeinsam festlegt und auch durchsetzt","das Verhalten der Lehrpersonen"], ex:"Klassenklima, Schulkultur und das Handeln der Erwachsenen sind entscheidend, nicht Klassengrösse oder Herkunft (Jannan, 2010).", th:"faktoren",
+  ok:function(){ return "Schnell erledigt, du verlierst keine Zeit."; }, no:function(r){ addT(r,-1); return "Du musst nachrecherchieren: −1 ⏱."; }},
+ {t:"Ein Kind kommt auf dich zu", x:"Ein Kind erzählt dir leise, was es auf dem Pausenplatz beobachtet hat, und bittet dich, es niemandem zu sagen.", q:"Wie reagierst du?", o:["Danken, ernst nehmen, nicht blossstellen und erklären, was du als Nächstes tust.","Versprechen, niemandem etwas zu erzählen, und dann abwarten, ob es von selbst besser wird.","Es sofort vor der Klasse ansprechen.","Fragen, was es selbst falsch gemacht hat."], ex:"Kinder schweigen oft aus Angst, dass es schlimmer wird (Jannan, 2010). Transparenz statt Geheimhaltung schützt sie.", th:"schweigen",
+  ok:function(r){ return bump(anyCase(r),"b",-1).trim() || "Das Kind fühlt sich ernst genommen."; }, no:function(r){ return bump(anyCase(r),"b",1).trim() || "Das Kind zieht sich zurück."; }}
 ];
 var PLUS = {6:"Znüni-Pause mit Kolleginnen: Kurz durchatmen.", 12:"Frau Caduff von der Schulsozialarbeit unterstützt dich.", 19:"In der Bibliothek findest du Ruhe zum Nachdenken."};
 
@@ -523,7 +535,7 @@ var RULES = '<ul class="lh-rules">'
  +'<li><b>Fall-Marker</b> erscheinen am Ort des Geschehens. Fallbesprechungen (mehrere Lehrpersonen) finden im <b>Lehrerzimmer</b> statt; dort entscheiden alle Beteiligten gemeinsam. Die Zahl am Marker zeigt die verbleibenden Wochen.</li>'
  +'<li><b>Frist verpasst?</b> Dann entwickelt sich der Fall ohne euch weiter, meist ungünstig.</li>'
  +'<li><b>Marker einer Kollegin?</b> Du informierst sie: Ihre Frist verlängert sich um 1 Woche.</li>'
- +'<li><b>Felder:</b> 📖 Wissenskarte (richtig: +1 ⏱) · ⚡ Schulalltag-Karte · 🍎 🤝 📚 +1 ⏱ · ☕ Lehrerzimmer und eigenes Zimmer: Theorie-Impuls.</li>'
+ +'<li><b>Felder:</b> 📖 Wissenskarte (richtig: +1 ⏱) · ⚡ Schulalltag-Karte mit Frage (richtig: Bonus oder kein Nachteil) · 🍎 🤝 📚 +1 ⏱ · ☕ Lehrerzimmer und eigenes Zimmer: Theorie-Impuls.</li>'
  +'<li><b>Nach jedem Entscheid</b> gibt es eine Rückmeldung und ein Theorie-Kärtchen mit Link zur Themenseite. Am Schluss zeigt die Auswertung euer Schulklima, die Verläufe und Fragen für die Nachbesprechung.</li>'
  +'</ul>';
 var REFLECT = ["An welcher Stelle hättet ihr in einem Fall früher handeln können? Woran hättet ihr es erkennen können?","Wo habt ihr zwischen Konflikt, Gewalt und Mobbing unterschieden, und woran habt ihr das festgemacht?","Welche Rolle spielten die Zuschauenden und die Gruppe in euren Fällen?","Wie habt ihr Eltern einbezogen? Was würdet ihr im nächsten Elterngespräch anders machen?","Welche Fristen habt ihr verpasst, und was sagt das über Zeit und Prioritäten im Schulalltag?"];
@@ -601,6 +613,7 @@ function resume(){
  if (m.type === "scene") openScene(m.cid);
  else if (m.type === "fb") feedback();
  else if (m.type === "wissen") wissen(m.r);
+ else if (m.type === "event") event(m.r);
  else if (m.type === "info") info(m);
 }
 
@@ -818,12 +831,26 @@ function wissen(r, pre){
  }; }); });
 }
 function event(r){
- var pool = EV.map(function(x,i){ return i; }).filter(function(i){ return S.ev.indexOf(i) < 0; });
- if (!pool.length) { S.ev = []; pool = EV.map(function(x,i){ return i; }); }
- var i = pool[Math.floor(Math.random()*pool.length)], e = EV[i]; S.ev.push(i);
- var res = e.f(r);
- log(esc(pl(r))+": ⚡ "+esc(e.t)+". "+esc(res));
- info({title:e.t, icon:"⚡", img:"lh-karte-alltag.jpg", kick:"Schulalltag", text:e.x, res:res, th:e.th});
+ var i, ord;
+ if (S.modal && S.modal.type === "event") { i = S.modal.i; ord = S.modal.ord; r = S.modal.r; }
+ else {
+  var pool = EV.map(function(x,k){ return k; }).filter(function(k){ return S.ev.indexOf(k) < 0; });
+  if (!pool.length) { S.ev = []; pool = EV.map(function(x,k){ return k; }); }
+  i = pool[Math.floor(Math.random()*pool.length)]; S.ev.push(i); ord = shuffle([0,1,2,3]);
+  S.modal = {type:"event", i:i, ord:ord, r:r}; save();
+ }
+ var e = EV[i];
+ var h = '<div class="lh-hero sm">'+img("lh-karte-alltag.jpg","")+'<span class="emo">⚡</span><div class="cap"><small>Schulalltag</small><b>'+esc(e.t)+'</b></div></div><div class="lh-body">'
+  + '<p style="font-size:17px">'+esc(e.x)+'</p><p>'+roleChip(r,true)+' · Antworte richtig, um den Bonus zu erhalten oder einen Nachteil abzuwenden. Die anderen dürfen helfen.</p>'
+  + '<p style="font-size:18px"><b>'+esc(e.q)+'</b></p><div class="lh-opts">'
+  + ord.map(function(k){ return '<button class="lh-opt" data-k="'+k+'"><span>'+esc(e.o[k])+'</span></button>'; }).join("") + '</div></div>';
+ modal(h, function(d){ d.querySelectorAll(".lh-opt").forEach(function(b){ b.onclick = function(){
+  var ok = +b.dataset.k === 0, res = ok ? e.ok(r) : e.no(r);
+  S.kn.n++; if (ok) S.kn.r++;
+  log(esc(pl(r))+": ⚡ "+esc(e.t)+(ok?" (richtig)":" (falsch)")+". "+esc(res));
+  info({title: ok ? "Richtig!" : "Nicht ganz", icon: ok ? "✔" : "✘", ok:ok, img:"lh-karte-alltag.jpg", kick:"Schulalltag · "+e.t, text:(ok ? "" : "Richtig ist: «"+e.o[0]+"». ")+e.ex, res:res, th:e.th});
+  if (ok) confetti();
+ }; }); });
 }
 function info(m){
  m.type = "info"; S.modal = m; save();
