@@ -909,7 +909,7 @@ page("english-grammar.html", "English Grammar – MuggliOnline", f"""<main class
 
 for _f, _d, _t, _lead, _desc in [
     ("english-grammar-present.html", "eng_present", "Present Simple vs. Present Continuous", "Habits, facts and timetables or actions happening right now: the rules, signal words and 20 practice sentences with self-check.", "English Grammar: Present Simple vs. Present Continuous – grammar notes and practice exercises with self-check."),
-    ("english-grammar-past.html", "eng_past", "Present Perfect vs. Past Simple", "Finished in the past or connected to now: the rules, signal words and 20 practice sentences with self-check.", "English Grammar: Present Perfect vs. Past Simple – grammar notes and practice exercises with self-check.")]:
+    ("english-grammar-past.html", "eng_past", "Present Perfect vs. Past Simple", "Finished in the past or connected to now: the rules, signal words and two practice activities with 40 IT sentences and self-check.", "English Grammar: Present Perfect vs. Past Simple – grammar notes and practice exercises with self-check.")]:
     ACTIVE[_f] = "lernende.html"
     _body = "".join((B / _d / f).read_text() for f in sorted(p.name for p in (B / _d).glob("*.html")))
     page(_f, f"{_t} – MuggliOnline", f"""<main class="wrap">
