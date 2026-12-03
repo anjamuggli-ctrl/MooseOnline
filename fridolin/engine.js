@@ -17,7 +17,7 @@
   var OBJ = { s: "sessel", t: "teppich", b: "bett", T: "tisch", B: "baum", G: "geschenke", R: "regal",
               K: "kamin", P: "klavier", O: "ofen" };
   var BLOCKED = { tisch: 1, baum: 1, geschenke: 1, regal: 1, kamin: 1, klavier: 1, ofen: 1 };
-  var ROOM_COL = ["#f6e7c8", "#dfeedd", "#e3e9f6", "#f6dede", "#efe1f3", "#fdf0d5", "#dcefee", "#ece8dc"];
+  var ROOM_COL = ["#efe5cb", "#e2e8d9", "#e6e5ed", "#efded7", "#e9dfee", "#f3ebd4", "#dce9e7", "#ece8dc"];
   var CS = 60; // Zellgrösse im SVG
   var PAD = 26;
 
@@ -52,79 +52,75 @@
     return a;
   }
 
-  /* ---------- Objekt-Zeichnungen (auch für die Legende) ---------- */
-  function drawObject(g, type, x, y, w, h, first) {
-    var cx = x + w / 2, cy = y + h / 2;
-    function emoji(ch, size) {
-      var t = svgEl("text", { x: cx, y: cy + size * 0.36, "text-anchor": "middle", "font-size": size });
-      t.textContent = ch; g.appendChild(t);
-    }
+  /* ---------- Objekt-Zeichnungen im Stil des Rätselbuchs ---------- */
+  var INK = "#34312e";
+  var SYM = { sessel: "sessel", teppich: "teppich", bett: "bett-quer", tisch: "tisch", baum: "christbaum",
+              geschenke: "geschenke", regal: "regal", kamin: "kamin", klavier: "klavier", ofen: "ofen", fenster: "fenster", sack: "sack" };
+  function symImage(g, name, x, y, w, h, scale) {
+    var s = Math.min(w, h) * (scale || 0.84);
+    var im = svgEl("image", { x: x + (w - s) / 2, y: y + (h - s) / 2, width: s, height: s, preserveAspectRatio: "xMidYMid meet" });
+    im.setAttributeNS("http://www.w3.org/1999/xlink", "href", IMG_DIR + "symbole/" + name + ".png");
+    im.setAttribute("href", IMG_DIR + "symbole/" + name + ".png");
+    g.appendChild(im);
+  }
+  function R(g, x, y, w, h, rx, fill, sw) {
+    g.appendChild(svgEl("rect", { x: x, y: y, width: Math.max(0, w), height: Math.max(0, h), rx: rx, fill: fill, stroke: INK, "stroke-width": sw == null ? 2.5 : sw }));
+  }
+  function drawObject(g, type, x, y, w, h, single) {
+    if (single) { symImage(g, SYM[type], x, y, w, h); return; }
+    var m = 7, X = x + m, Y = y + m, W = w - 2 * m, H = h - 2 * m, horiz = w >= h;
     switch (type) {
-      case "teppich":
-        g.appendChild(svgEl("rect", { x: x + 5, y: y + 5, width: w - 10, height: h - 10, rx: 6, fill: "#c9343f" }));
-        g.appendChild(svgEl("rect", { x: x + 10, y: y + 10, width: w - 20, height: h - 20, rx: 4, fill: "none", stroke: "#f2c75c", "stroke-width": 3, "stroke-dasharray": "6 4" }));
-        g.appendChild(svgEl("rect", { x: x + 16, y: y + 16, width: Math.max(0, w - 32), height: Math.max(0, h - 32), rx: 3, fill: "#2f8a5c", opacity: .55 }));
+      case "bett":
+        R(g, X, Y + (horiz ? 6 : 0), W, H - (horiz ? 12 : 0), 8, "#7c6658");
+        if (horiz) { R(g, X + 7, Y + 13, 22, H - 26, 5, "#f8f0de", 2); R(g, X + 33, Y + 11, W - 40, H - 22, 6, "#9ca8bf", 2); }
+        else { R(g, X + 13, Y + 7, W - 26, 22, 5, "#f8f0de", 2); R(g, X + 11, Y + 33, W - 22, H - 40, 6, "#9ca8bf", 2); }
         break;
       case "tisch":
-        g.appendChild(svgEl("rect", { x: x + 6, y: y + 8, width: w - 12, height: h - 16, rx: 7, fill: "#a8743f", stroke: "#6e4520", "stroke-width": 2 }));
-        g.appendChild(svgEl("rect", { x: x + 11, y: y + 13, width: w - 22, height: h - 26, rx: 5, fill: "#c99158" }));
-        if (first) emoji("🕯️", 20);
-        break;
-      case "bett":
-        g.appendChild(svgEl("rect", { x: x + 5, y: y + 5, width: w - 10, height: h - 10, rx: 8, fill: "#fff", stroke: "#8a7f9e", "stroke-width": 2 }));
-        var horiz = w >= h;
-        if (horiz) {
-          g.appendChild(svgEl("rect", { x: x + 9, y: y + 10, width: 16, height: h - 20, rx: 5, fill: "#e9e4f3", stroke: "#b3a9c9" }));
-          g.appendChild(svgEl("rect", { x: x + 30, y: y + 7, width: w - 37, height: h - 14, rx: 7, fill: "#7f9cd6" }));
-        } else {
-          g.appendChild(svgEl("rect", { x: x + 10, y: y + 9, width: w - 20, height: 16, rx: 5, fill: "#e9e4f3", stroke: "#b3a9c9" }));
-          g.appendChild(svgEl("rect", { x: x + 7, y: y + 30, width: w - 14, height: h - 37, rx: 7, fill: "#7f9cd6" }));
+        R(g, X, Y, W, H, 8, "#9c7654");
+        R(g, X + 5, Y + 5, W - 10, H - 10, 5, "#c3a477", 2);
+        for (var i = 1; i < 3; i++) {
+          var yy = Y + 5 + (H - 10) * i / 3;
+          g.appendChild(svgEl("path", { d: "M" + (X + 9) + " " + yy + " q " + (W / 4) + " -3 " + (W / 2 - 9) + " 0 t " + (W / 2 - 9) + " 0", fill: "none", stroke: "#a5825c", "stroke-width": 1.5 }));
         }
-        break;
-      case "sessel":
-        g.appendChild(svgEl("rect", { x: x + 12, y: y + 10, width: w - 24, height: h - 20, rx: 10, fill: "#2f8a5c" }));
-        g.appendChild(svgEl("rect", { x: x + 18, y: y + 20, width: w - 36, height: h - 30, rx: 6, fill: "#5fb486" }));
-        g.appendChild(svgEl("rect", { x: x + 12, y: y + 10, width: w - 24, height: 9, rx: 4, fill: "#1f6b45" }));
+        var cx = x + w / 2, cy = y + h / 2;
+        g.appendChild(svgEl("rect", { x: cx - 3, y: cy - 7, width: 6, height: 17, rx: 2, fill: "#fff0c8", stroke: INK, "stroke-width": 1.5 }));
+        g.appendChild(svgEl("ellipse", { cx: cx, cy: cy - 12, rx: 3, ry: 5, fill: "#e9a749", stroke: INK, "stroke-width": 1 }));
         break;
       case "ofen":
-        g.appendChild(svgEl("rect", { x: x + 5, y: y + 5, width: w - 10, height: h - 10, rx: 6, fill: "#4b4f57" }));
-        var n = Math.max(1, Math.round(w / CS));
-        for (var i = 0; i < n * 2; i++) {
-          var px = x + (w / (n * 2)) * (i + .5);
-          g.appendChild(svgEl("circle", { cx: px, cy: y + h * 0.36, r: 7, fill: "none", stroke: "#ff7a45", "stroke-width": 3 }));
-          g.appendChild(svgEl("circle", { cx: px, cy: y + h * 0.68, r: 7, fill: "none", stroke: "#9aa0a8", "stroke-width": 3 }));
+        R(g, X, Y, W, H, 8, "#686970");
+        var nx = Math.max(2, Math.round(w / CS) * 2), ny = Math.max(2, Math.round(h / CS) * 2);
+        if (horiz) ny = 2; else nx = 2;
+        for (var a = 0; a < nx; a++) for (var b = 0; b < ny; b++) {
+          g.appendChild(svgEl("ellipse", { cx: X + W * (a + .5) / nx, cy: Y + H * (b + .5) / ny, rx: Math.min(W / nx, H / ny) * .36, ry: Math.min(W / nx, H / ny) * .3,
+            fill: b === 0 ? "#c58362" : "#a9adb0", stroke: INK, "stroke-width": 1.8 }));
         }
         break;
-      case "kamin":
-        g.appendChild(svgEl("rect", { x: x + 4, y: y + 6, width: w - 8, height: h - 10, rx: 4, fill: "#a6463a" }));
-        g.appendChild(svgEl("path", { d: "M" + (x + 4) + " " + (y + 20) + "h" + (w - 8) + "M" + (x + 4) + " " + (y + 34) + "h" + (w - 8), stroke: "#7a2f25", "stroke-width": 2 }));
-        g.appendChild(svgEl("rect", { x: x + 14, y: y + 22, width: w - 28, height: h - 28, rx: 10, fill: "#2a1612" }));
-        emoji("🔥", 22);
-        break;
-      case "klavier":
-        g.appendChild(svgEl("rect", { x: x + 5, y: y + 6, width: w - 10, height: h - 12, rx: 5, fill: "#1e1b1a" }));
-        g.appendChild(svgEl("rect", { x: x + 9, y: y + h - 22, width: w - 18, height: 12, fill: "#fff" }));
-        for (var k = 0; k < 5; k++) g.appendChild(svgEl("rect", { x: x + 13 + k * ((w - 26) / 5), y: y + h - 22, width: 4, height: 7, fill: "#1e1b1a" }));
-        emoji("🎵", 16);
-        break;
       case "regal":
-        g.appendChild(svgEl("rect", { x: x + 5, y: y + 5, width: w - 10, height: h - 10, rx: 4, fill: "#7a5230" }));
-        var rows = Math.max(2, Math.round(h / CS) * 2);
-        for (var r = 0; r < rows; r++) {
-          var yy = y + 9 + r * ((h - 18) / rows);
-          var hh = (h - 18) / rows - 4;
-          var cols = ["#d8343f", "#e8b64c", "#2f8a5c", "#3c6fb6", "#f3efe3"];
-          var bx = x + 9;
-          var j = 0;
-          while (bx < x + w - 14) {
-            var bw = 5 + ((r * 3 + j) % 3) * 2;
-            g.appendChild(svgEl("rect", { x: bx, y: yy, width: bw, height: hh, fill: cols[(r + j) % 5] }));
-            bx += bw + 2; j++;
+        R(g, X, Y, W, H, 3, "#96765d");
+        var books = ["#a96857", "#ddbb77", "#899677", "#8396a6", "#ede1c7"];
+        if (horiz) {
+          var nb = Math.round(W / 11);
+          for (var r = 0; r < 2; r++) for (var k = 0; k < nb; k++) {
+            var bw = (W - 8) / nb;
+            R(g, X + 4 + k * bw + 1, Y + 4 + r * (H - 8) / 2 + 1, bw - 3, (H - 8) / 2 - 3, 1, books[(k + r * 2) % 5], 1.5);
+          }
+        } else {
+          var nr = Math.round(H / 11);
+          for (var c2 = 0; c2 < 2; c2++) for (var k2 = 0; k2 < nr; k2++) {
+            var bh = (H - 8) / nr;
+            R(g, X + 4 + c2 * (W - 8) / 2 + 1, Y + 4 + k2 * bh + 1, (W - 8) / 2 - 3, bh - 3, 1, books[(k2 + c2 * 2) % 5], 1.5);
           }
         }
         break;
-      case "baum": emoji("🎄", Math.min(w, h) * 0.78); break;
-      case "geschenke": emoji("🎁", Math.min(w, h) * 0.66); break;
+      case "teppich":
+        R(g, X, Y, W, H, 2, "#a65f58");
+        R(g, X + 6, Y + 6, W - 12, H - 12, 1, "#e3c591", 2);
+        R(g, X + 12, Y + 12, W - 24, H - 24, 1, "#b7776a", 2);
+        var mx = x + w / 2, my = y + h / 2, dx = (W - 24) * .38, dy = (H - 24) * .38;
+        g.appendChild(svgEl("path", { d: "M" + mx + " " + (my - dy) + "L" + (mx + dx) + " " + my + "L" + mx + " " + (my + dy) + "L" + (mx - dx) + " " + my + "Z", fill: "none", stroke: "#f3ddae", "stroke-width": 3 }));
+        break;
+      default:
+        symImage(g, SYM[type], x, y, w, h);
     }
   }
 
@@ -186,7 +182,7 @@
     this.letters.forEach(function (L) {
       var card = el("div", { class: "card" + (L === "O" ? " loot" : "") });
       if (L === "O") {
-        var a = el("div", { class: "avatar" }, pz.loot.emoji); a.style.setProperty("--c", "#c08a1e");
+        var a = el("div", { class: "avatar" }, pz.loot.sym ? "<img src='" + IMG_DIR + "symbole/" + pz.loot.sym + ".png' alt=''>" : pz.loot.emoji); a.style.setProperty("--c", "#c08a1e");
         card.appendChild(a);
         var t = el("div"); t.appendChild(el("div", { class: "nm" }, pz.loot.nom));
         t.appendChild(el("div", { class: "clue" }, pz.lootClue)); card.appendChild(t);
@@ -209,7 +205,7 @@
     this.toolEls = {};
     this.letters.forEach(function (L) {
       var b = el("button", { class: "tool", type: "button", title: self.nameOf(L) });
-      if (L === "O") b.textContent = pz.loot.emoji;
+      if (L === "O") b.innerHTML = pz.loot.sym ? "<img src='" + IMG_DIR + "symbole/" + pz.loot.sym + ".png' alt='' style='width:22px;height:22px;vertical-align:middle'>" : pz.loot.emoji;
       else { var d = el("span", { class: "dot" }, L === "O" ? "" : GANG[pz.cast[L]].name[0]); d.style.setProperty("--c", self.colorOf(L)); b.appendChild(d); }
       b.addEventListener("click", function () { self.tool = L; self.refresh(); });
       self.toolEls[L] = b; tb.appendChild(b);
@@ -265,11 +261,22 @@
     var colorOf = {}; letters.forEach(function (k, i) { colorOf[k] = ROOM_COL[i % ROOM_COL.length]; });
     var g0 = svgEl("g", { transform: "translate(" + PAD + "," + PAD + ")" });
     svg.appendChild(g0);
-    // Boden
+    // Boden mit Holzdielen
+    var defs = svgEl("defs", {}); svg.appendChild(defs);
+    letters.forEach(function (k) {
+      var p = svgEl("pattern", { id: "pl-" + pz.id + "-" + k, width: CS, height: CS * 2 / 3, patternUnits: "userSpaceOnUse" });
+      var hh = CS / 3;
+      p.appendChild(svgEl("rect", { width: CS, height: CS * 2 / 3, fill: colorOf[k] }));
+      p.appendChild(svgEl("path", { d: "M0 " + hh + "H" + CS + "M0 " + (2 * hh) + "H" + CS + "M" + (CS * .3) + " 0V" + hh + "M" + (CS * .8) + " " + hh + "V" + (2 * hh), stroke: "#d7cebf", "stroke-width": 1.2 }));
+      defs.appendChild(p);
+    });
     for (var r = 0; r < n; r++) for (var c = 0; c < n; c++) {
       var rm = pz.rows[r][c];
-      g0.appendChild(svgEl("rect", { x: c * CS, y: r * CS, width: CS, height: CS, fill: colorOf[rm] }));
-      g0.appendChild(svgEl("rect", { x: c * CS + .5, y: r * CS + .5, width: CS - 1, height: CS - 1, fill: "none", stroke: "rgba(0,0,0,.10)" }));
+      g0.appendChild(svgEl("rect", { x: c * CS, y: r * CS, width: CS, height: CS, fill: "url(#pl-" + pz.id + "-" + rm + ")" }));
+    }
+    for (var gi = 1; gi < n; gi++) {
+      g0.appendChild(svgEl("line", { x1: gi * CS, y1: 0, x2: gi * CS, y2: n * CS, stroke: "#948c81", "stroke-width": 1.3 }));
+      g0.appendChild(svgEl("line", { x1: 0, y1: gi * CS, x2: n * CS, y2: gi * CS, stroke: "#948c81", "stroke-width": 1.3 }));
     }
     // Objekte
     groups(pz).forEach(function (gr) {
@@ -277,17 +284,17 @@
       gr.cells.forEach(function (x) { r0 = Math.min(r0, x[0]); c0 = Math.min(c0, x[1]); r1 = Math.max(r1, x[0]); c1 = Math.max(c1, x[1]); });
       var rect = (r1 - r0 + 1) * (c1 - c0 + 1) === gr.cells.length;
       var g = svgEl("g", {});
-      if (rect) drawObject(g, gr.type, c0 * CS, r0 * CS, (c1 - c0 + 1) * CS, (r1 - r0 + 1) * CS, true);
-      else gr.cells.forEach(function (x, i) { drawObject(g, gr.type, x[1] * CS, x[0] * CS, CS, CS, i === 0); });
+      if (rect) drawObject(g, gr.type, c0 * CS, r0 * CS, (c1 - c0 + 1) * CS, (r1 - r0 + 1) * CS, gr.cells.length === 1);
+      else gr.cells.forEach(function (x) { drawObject(g, gr.type, x[1] * CS, x[0] * CS, CS, CS, true); });
       g0.appendChild(g);
     });
     // Raumwände
     for (r = 0; r < n; r++) for (c = 0; c < n; c++) {
       var me = pz.rows[r][c];
-      if (c + 1 < n && pz.rows[r][c + 1] !== me) g0.appendChild(svgEl("line", { x1: (c + 1) * CS, y1: r * CS, x2: (c + 1) * CS, y2: (r + 1) * CS, stroke: "#2a2522", "stroke-width": 5, "stroke-linecap": "round" }));
-      if (r + 1 < n && pz.rows[r + 1][c] !== me) g0.appendChild(svgEl("line", { x1: c * CS, y1: (r + 1) * CS, x2: (c + 1) * CS, y2: (r + 1) * CS, stroke: "#2a2522", "stroke-width": 5, "stroke-linecap": "round" }));
+      if (c + 1 < n && pz.rows[r][c + 1] !== me) g0.appendChild(svgEl("line", { x1: (c + 1) * CS, y1: r * CS, x2: (c + 1) * CS, y2: (r + 1) * CS, stroke: INK, "stroke-width": 5, "stroke-linecap": "square" }));
+      if (r + 1 < n && pz.rows[r + 1][c] !== me) g0.appendChild(svgEl("line", { x1: c * CS, y1: (r + 1) * CS, x2: (c + 1) * CS, y2: (r + 1) * CS, stroke: INK, "stroke-width": 5, "stroke-linecap": "square" }));
     }
-    g0.appendChild(svgEl("rect", { x: 0, y: 0, width: n * CS, height: n * CS, fill: "none", stroke: "#2a2522", "stroke-width": 7, rx: 3 }));
+    g0.appendChild(svgEl("rect", { x: 0, y: 0, width: n * CS, height: n * CS, fill: "none", stroke: INK, "stroke-width": 8 }));
     // Fenster
     pz.windows.forEach(function (w) {
       var r = w[0], c = w[1], s = w[2], a;
@@ -295,7 +302,7 @@
       if (s === "S") a = { x: c * CS + 10, y: n * CS - 6, width: CS - 20, height: 12 };
       if (s === "W") a = { x: -6, y: r * CS + 10, width: 12, height: CS - 20 };
       if (s === "E") a = { x: n * CS - 6, y: r * CS + 10, width: 12, height: CS - 20 };
-      a.fill = "#bfe3ff"; a.stroke = "#2a2522"; a["stroke-width"] = 2; a.rx = 3;
+      a.fill = "#b5ced4"; a.stroke = INK; a["stroke-width"] = 2.5; a.rx = 4;
       g0.appendChild(svgEl("rect", a));
     });
     // Raumnamen
@@ -367,13 +374,20 @@
     var m = this.marks; while (m.firstChild) m.removeChild(m.firstChild);
     Object.keys(this.state.crosses).forEach(function (k) {
       var p = k.split(","), r = +p[0], c = +p[1], x = c * CS, y = r * CS;
-      m.appendChild(svgEl("path", { d: "M" + (x + 18) + " " + (y + 18) + "L" + (x + CS - 18) + " " + (y + CS - 18) + "M" + (x + CS - 18) + " " + (y + 18) + "L" + (x + 18) + " " + (y + CS - 18), stroke: "#33302c", "stroke-width": 6, "stroke-linecap": "round", opacity: .8 }));
+      m.appendChild(svgEl("path", { d: "M" + (x + 18) + " " + (y + 18) + "L" + (x + CS - 18) + " " + (y + CS - 18) + "M" + (x + CS - 18) + " " + (y + 18) + "L" + (x + 18) + " " + (y + CS - 18), stroke: "#9a4b43", "stroke-width": 4.5, "stroke-linecap": "round" }));
     });
     Object.keys(this.state.pieces).forEach(function (L) {
       var rc = self.state.pieces[L], x = rc[1] * CS + CS / 2, y = rc[0] * CS + CS / 2;
-      m.appendChild(svgEl("circle", { cx: x, cy: y, r: 20, fill: "#fff", stroke: self.colorOf(L), "stroke-width": 5 }));
-      var t = svgEl("text", { x: x, y: y + (L === "O" ? 8 : 7), "text-anchor": "middle", "font-size": L === "O" ? 22 : 20, "font-weight": 900, fill: self.colorOf(L), "font-family": "Nunito,sans-serif" });
-      t.textContent = L === "O" ? pz.loot.emoji : GANG[pz.cast[L]].name[0];
+      if (L === "O") {
+        m.appendChild(svgEl("circle", { cx: x, cy: y, r: 22, fill: "#faf5e9", stroke: INK, "stroke-width": 2.5 }));
+        if (pz.loot.sym) { var gg = svgEl("g", {}); symImage(gg, pz.loot.sym, x - 22, y - 22, 44, 44, .8); m.appendChild(gg); }
+        else { var e = svgEl("text", { x: x, y: y + 8, "text-anchor": "middle", "font-size": 22 }); e.textContent = pz.loot.emoji; m.appendChild(e); }
+        return;
+      }
+      m.appendChild(svgEl("circle", { cx: x, cy: y, r: 21, fill: self.colorOf(L), stroke: INK, "stroke-width": 2.5 }));
+      m.appendChild(svgEl("circle", { cx: x, cy: y, r: 15.5, fill: "none", stroke: "#faf5e9", "stroke-width": 2 }));
+      var t = svgEl("text", { x: x, y: y + 6.5, "text-anchor": "middle", "font-size": 18, "font-weight": 900, fill: "#fff", "font-family": "Nunito,sans-serif" });
+      t.textContent = GANG[pz.cast[L]].name[0];
       m.appendChild(t);
     });
   };
@@ -435,9 +449,8 @@
   /* ---------- Legende ---------- */
   function legendIcon(type) {
     var s = svgEl("svg", { viewBox: "0 0 60 60" });
-    s.appendChild(svgEl("rect", { x: 0, y: 0, width: 60, height: 60, rx: 8, fill: "#f6e7c8" }));
-    if (type === "fenster") s.appendChild(svgEl("rect", { x: 10, y: 0, width: 40, height: 10, rx: 3, fill: "#bfe3ff", stroke: "#2a2522", "stroke-width": 2 }));
-    else drawObject(s, type, 0, 0, 60, 60, false);
+    s.appendChild(svgEl("rect", { x: 0, y: 0, width: 60, height: 60, rx: 8, fill: "#efe5cb" }));
+    symImage(s, SYM[type], 0, 0, 60, 60, .9);
     return s;
   }
 
