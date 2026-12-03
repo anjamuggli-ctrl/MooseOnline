@@ -233,6 +233,9 @@
       cb.addEventListener("click", function () { self.check(); });
       act.appendChild(cb);
     }
+    var pb = el("button", { class: "btn ghost", type: "button", title: "Dieses Rätsel auf A4 quer ausdrucken" }, "🖨️ Drucken");
+    pb.addEventListener("click", function () { self.print(); });
+    act.appendChild(pb);
     var rb = el("button", { class: "btn ghost", type: "button" }, "↺ Neu anfangen");
     rb.addEventListener("click", function () {
       if (!confirmReset(rb)) return;
@@ -245,6 +248,7 @@
     right.appendChild(this.helpBox);
     lay.appendChild(left); lay.appendChild(right);
     this.root.appendChild(lay);
+    this.root.appendChild(el("div", { class: "print-only answerline" }, (pz.question || "Wer war's?") + " <span></span>"));
     this.refresh();
   };
   function confirmReset(btn) {
@@ -328,7 +332,7 @@
       ts.textContent = "S" + (i + 1); svg.appendChild(ts);
     }
     // Markierungen + Klickflächen
-    this.marks = svgEl("g", { transform: "translate(" + PAD + "," + PAD + ")" });
+    this.marks = svgEl("g", { transform: "translate(" + PAD + "," + PAD + ")", class: "marks" });
     svg.appendChild(this.marks);
     var hits = svgEl("g", { transform: "translate(" + PAD + "," + PAD + ")" });
     for (r = 0; r < n; r++) for (c = 0; c < n; c++) {
@@ -391,6 +395,26 @@
       t.textContent = GANG[pz.cast[L]].name[0];
       m.appendChild(t);
     });
+  };
+  Puzzle.prototype.print = function () {
+    var area = document.getElementById("print-area");
+    if (!area) { area = el("div", { id: "print-area" }); document.body.appendChild(area); }
+    area.innerHTML = "";
+    var clone = this.root.cloneNode(true);
+    clone.classList.add("print-me"); clone.removeAttribute("id");
+    // eigene IDs für die Bodenmuster, sonst zeigt der Druck die Böden nicht
+    clone.querySelectorAll("pattern").forEach(function (p) { p.id = "pr-" + p.id; });
+    clone.querySelectorAll("[fill^='url(#pl-']").forEach(function (r) { r.setAttribute("fill", r.getAttribute("fill").replace("url(#pl-", "url(#pr-pl-")); });
+    var left = clone.querySelector(".pz-layout > div"), al = clone.querySelector(".answerline");
+    if (left && al) left.appendChild(al);
+    area.appendChild(clone);
+    document.body.classList.add("printing");
+    var done = function () {
+      document.body.classList.remove("printing"); area.innerHTML = "";
+      window.removeEventListener("afterprint", done);
+    };
+    window.addEventListener("afterprint", done);
+    setTimeout(function () { window.print(); }, 50);
   };
   Puzzle.prototype.correct = function (L) {
     var a = this.state.pieces[L], b = this.pz.solution[L];
