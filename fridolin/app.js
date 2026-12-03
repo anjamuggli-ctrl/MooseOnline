@@ -129,7 +129,8 @@
 
   function renderSchneeDoku(t, c) {
     var b = t.body;
-    var rules = el("div", { class: "section" }, c.rules);
+    var base = CFG.base != null ? CFG.base : "fridolin/";
+    var rules = el("div", { class: "section" }, c.rules.split("{{BASE}}").join(base));
     fillLegend(rules);
     b.appendChild(rules);
     var probe = new SD.Puzzle(c.probe, { help: true, check: true });

@@ -10,6 +10,9 @@ window.FRIDOLIN_CONFIG = {
   // Hilfe-Knopf auch beim eigentlichen (schweren) Rätsel anzeigen?
   finalHelp: false,
 
+  // Ordner mit Bildern und Skripten, von der Seite aus gesehen ("fridolin/" auf mugglionline.ch, "" auf lernspiele.tech/fridolin/)
+  base: "fridolin/",
+
   // Name, der in der E-Mail als Absender erscheint
   fromName: "Fridolin-Rätselspiel"
 };

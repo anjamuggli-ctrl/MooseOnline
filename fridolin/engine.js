@@ -12,7 +12,8 @@
     moritz: { name: "Moritz", kind: "Murmeltier",  emoji: "🐿️", c: "#8b6b3e", g: "m" },
     hugo:   { name: "Hugo",   kind: "Schneehase",  emoji: "🐇", c: "#2f8a5c", g: "m" }
   };
-  var IMG_DIR = "fridolin/img/";
+  var BASE = (window.FRIDOLIN_CONFIG && window.FRIDOLIN_CONFIG.base != null) ? window.FRIDOLIN_CONFIG.base : "fridolin/";
+  var IMG_DIR = BASE + "img/";
 
   var OBJ = { s: "sessel", t: "teppich", b: "bett", T: "tisch", B: "baum", G: "geschenke", R: "regal",
               K: "kamin", P: "klavier", O: "ofen" };
