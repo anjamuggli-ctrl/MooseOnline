@@ -1,4 +1,4 @@
-"""Erzeugt Word- und PDF-Dateien der Instrumente. Aufruf: python3 build_instrumente.py"""
+"""Erzeugt Word- und PDF-Dateien der Instrumente. Aufruf: python3 build_instrumente.py [ordner ...]"""
 import subprocess, sys, pathlib
 sys.path.insert(0, str(pathlib.Path(__file__).parent))
 from lib import new_doc, Inst
@@ -6,7 +6,10 @@ from inhalte import THEMEN
 
 ROOT = pathlib.Path(__file__).resolve().parents[2]
 
+NUR = set(sys.argv[1:])  # optional: nur bestimmte Ordner bauen, z. B. "beziehungen"
 for thema, ordner, alle_datei, liste in THEMEN:
+    if NUR and ordner not in NUR:
+        continue
     out = ROOT / "downloads" / ordner
     out.mkdir(parents=True, exist_ok=True)
     gesamt = new_doc(f"Instrumente · {thema} · Anja Muggli · mugglionline.ch")

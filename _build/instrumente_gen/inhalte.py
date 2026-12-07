@@ -460,4 +460,165 @@ KON = ("Umgang mit Konflikten, Gewalt und Mobbing", "konflikte", "Instrumente_Ko
     ("KO7_Cybermobbing-Lernende", "Cybermobbing: Was ich tun kann", "Arbeitsblatt für Lernende in Zyklus 2 und 3: Beweise sichern, Hilfe holen, andere unterstützen.", ko7),
     ("KO8_Klassen-Check", "Klassen-Check gegen Mobbing", "Die acht Fragen des Klassen-Checks zum Ausdrucken, mit Platz für einen nächsten Schritt.", ko8)])
 
-THEMEN = [DIG, BEU, KON]
+
+def bz1(I):
+    I.kicker(f"Instrument {I.nr}"); I.title("Beziehungslandkarte meiner Klasse")
+    I.sub("Die Beziehung zu jedem Kind einschätzen und sehen, wen ich aus dem Blick verliere.")
+    I.p("Die Forschung zur Lehrer-Schüler-Beziehung unterscheidet oft drei Dimensionen: **Nähe** (Vertrauen, Wärme), **Konflikt** (Spannungen, Machtkämpfe) und **Abhängigkeit** (ständiges Bedürfnis nach Bestätigung). Eine tragfähige Beziehung zeigt viel Nähe und wenig Konflikt und Abhängigkeit. Schätze ehrlich ein, ohne zu werten: Es geht um deine Wahrnehmung, nicht um eine Diagnose.")
+    I.fields(["Klasse, Stufe, Datum"])
+    I.grid(["Kind (Kürzel)", "Nähe\n1–5", "Konflikt\n1–5", "Abhängigkeit\n1–5", "Ein Interesse ausserhalb der Schule", "Letzter persönlicher Kontakt"],
+           widths=[1500, 800, 950, 1450, 2838, 2100], height=380, rows=11, sand_first=False)
+    I.h2("Auswertung")
+    I.fields(["Wen kenne ich kaum? (kein Interesse eingetragen)", "Mit wem habe ich viel Konflikt?", "Wer braucht ständig Bestätigung?", "Wen sehe ich selten, weil er oder sie still ist?"], 3800)
+    I.h2("Mein nächster Schritt (für wen, was, bis wann)")
+    I.lines(1)
+    I.tip("Wiederhole die Einschätzung nach einigen Wochen und vergleiche: Bei wem hat sich etwas verändert, und was habe ich dafür getan?")
+    I.source("Dimensionen nach Pianta (Student-Teacher Relationship Scale), dargestellt in Jungmann & Reichenbach, 2020, S. 37–38, und Hagenauer & Raufelder, 2022, S. 988; stille Kinder nach Jungmann & Reichenbach, 2020, S. 127.")
+
+
+def bz2(I):
+    I.kicker(f"Instrument {I.nr}"); I.title("Fragen aus der Sicht des Kindes")
+    I.sub("Die eigene Beziehungsgestaltung mit hypothetischen Fragen eines Kindes überprüfen.")
+    I.p("Stell dir ein bestimmtes Kind vor und lies die Fragen aus seiner Sicht. Beantworte die Reflexionsfragen ehrlich und halte fest, was du beobachtest und was du ändern möchtest.")
+    I.fields(["Kind (Kürzel), Klasse, Datum"])
+    I.grid(["Das Kind fragt …", "Ich frage mich …", "Meine Notizen"], widths=[2500, 3800, 3338], height=1050, body=[
+        ["**Kennst du mich und meine Interessen?**", "Weiss ich, wofür es sich interessiert? Greife ich seine Themen auf? Überlege ich mit ihm, wie es lernt?", ""],
+        ["**Hörst du mir zu und reagierst du auf mich?**", "Habe ich Zeit und Ruhe zuzuhören? Lasse ich es ausreden? Nehme ich seine Signale wahr und frage nach?", ""],
+        ["**Kann ich dir vertrauen?**", "Begegne ich ihm mit Offenheit, Respekt und auf Augenhöhe? Wie gehe ich mit seinen Fehlern um? Wie lobe und korrigiere ich?", ""],
+        ["**Darf ich dir meine Gefühle zeigen?**", "Greife ich seine Gefühle auf? Zeige ich selbst Freude, Begeisterung, auch Traurigkeit?", ""],
+        ["**Unterstützt du mich dabei, ein Teil der Gruppe zu sein?**", "Verknüpfe ich seine Interessen mit denen anderer? Unterstütze ich seine Integration in die Klasse?", ""],
+        ["**Ermunterst du mich, Neues auszuprobieren?**", "Rege ich zu neuen Gedanken an? Lasse ich genügend Freiraum, damit es sich selbst erproben kann?", ""]])
+    I.h2("Was ich ab morgen anders mache")
+    I.lines(2)
+    I.source("Nach den Reflexionsfragen zur sensitiven Responsivität von Remsperger (2011), in Jungmann & Reichenbach, 2020, S. 158–160, Tab. 8; gekürzt und für die Schule angepasst.")
+
+
+def bz3(I):
+    I.kicker(f"Instrument {I.nr}"); I.title("Die ersten Wochen planen")
+    I.sub("Beziehungsaufbau zu Beginn eines Schuljahrs, eines Praktikums oder einer neuen Klasse bewusst gestalten.")
+    I.p("In den ersten Wochen testen Kinder und Jugendliche ihre Lehrpersonen, Lernende mit belasteten Erfahrungen oft besonders intensiv. Die Beziehungsbotschaften werden meist unausgesprochen über die Haltung vermittelt. Plane, wie du sie in deinem Verhalten sichtbar machst.")
+    I.fields(["Klasse, Stufe, Zeitraum"])
+    I.grid(["Bereich nach Mosell", "Botschaft an die Lernenden (sinngemäss)", "So zeige ich das konkret"], widths=[2300, 3200, 4138], height=700, body=[
+        ["**1 Personwürde**", "Du bist wertvoll, mit deiner Geschichte.", ""],
+        ["**2 Autonomie**", "Ich unterstütze dich, entscheiden musst du.", ""],
+        ["**3 Gleichwürdigkeit**", "Ich begegne dir kooperativ und erkläre dir die Spielregeln.", ""],
+        ["**4 Verantwortung**", "Ich achte auf meine und deine Grenzen.", ""],
+        ["**5 Präsenz**", "Du bist mir wichtig, du wirst mich nicht so schnell los.", ""],
+        ["**6 Coachende Führung**", "Ich weiss, wohin wir gehen, und begleite dich dabei.", ""]])
+    I.h2("Rituale und Strukturen")
+    I.checklist(["Begrüssung und Verabschiedung (z. B. an der Tür, mit Namen)",
+                 "Fester Ablauf, den alle kennen (Beginn, Wechsel, Abschluss)",
+                 "Gemeinsam vereinbarte Regeln, die sichtbar sind",
+                 "Ein Gefäss, in dem Lernende ihre Anliegen einbringen (Kreis, Klassenrat, Briefkasten)",
+                 "Informelle Kontakte eingeplant (Pause, Gang, Exkursion)"], cols=("Ritual oder Struktur", "geplant"))
+    I.h2("Kinder, die ich besonders im Blick haben will")
+    I.lines(1)
+    I.source("Sechs Bereiche nach Mosell, 2016, S. 105–110; Rituale nach Jungmann & Reichenbach, 2020, S. 44–45; informelle Kontakte nach Hagenauer & Raufelder, 2022, S. 991.")
+
+
+def bz4(I):
+    I.kicker(f"Instrument {I.nr}"); I.title("Nähe und Distanz in einer Situation")
+    I.sub("Eine heikle Situation reflektieren, in der unklar ist, wie viel Nähe angemessen ist.")
+    I.p("Nähe und Distanz gehören zusammen. Wird ein Pol absolut gesetzt, kann die Integrität eines Kindes verletzt werden. Die Balance ist keine Frage des Bauchgefühls allein, sondern lässt sich mit pädagogischem Wissen durchdenken.")
+    I.fields(["Situation (beschreiben, nicht deuten)", "Beteiligte, Alter, Kontext"])
+    I.grid(["Ebene", "Was ist hier los?", "Was wäre zu viel Nähe?", "Was wäre zu viel Distanz?"], widths=[1900, 2600, 2569, 2569], height=850, body=[
+        ["**Sache**\nGeht es um das Lernen?", "", "", ""],
+        ["**Person**\nGeht es um Beurteilung, Rückmeldung, Gefühle?", "", "", ""],
+        ["**Soziales**\nGeht es um Lebenslage, Gruppe, Familie?", "", "", ""]])
+    I.h2("Prüffragen")
+    I.checklist(["Wessen Bedürfnis bediene ich gerade: das des Kindes oder mein eigenes?",
+                 "Würde ich gleich handeln, wenn Kolleginnen und Kollegen zuschauen?",
+                 "Kenne ich die Regeln des Schulhauses (Körperkontakt, Einzelgespräche, private Kanäle)?",
+                 "Setze ich eine Grenze so, dass das Kind sich nicht als Person zurückgewiesen fühlt?",
+                 "Muss ich jemanden beiziehen (Praxislehrperson, Schulleitung, Schulsozialarbeit)?"], cols=("Frage", "geklärt"))
+    I.h2("Meine Antwort auf die Situation")
+    I.lines(2)
+    I.box("Merke", "Braucht die Lehrperson das Kind mehr als das Kind sie, ist das Pädagogische ausser Kraft gesetzt (Strobel-Eisele, 2013). Unsicherheiten früh im Team besprechen.")
+    I.source("Nach Seichter, 2017; Strobel-Eisele, 2013, S. 184–198; Strobel-Eisele & Roth, 2013, S. 14–16; Helsper, 2021, S. 171.")
+
+
+def bz5(I):
+    I.kicker(f"Instrument {I.nr}"); I.title("Ein schwieriges Gespräch vorbereiten")
+    I.sub("Ein Anliegen nach der Gewaltfreien Kommunikation formulieren und empathisches Zuhören planen.")
+    I.p("Bewertungen lösen leicht Angst, Schuld oder Abwehr aus. Wer beobachtet statt bewertet, Gefühle und Bedürfnisse benennt und konkret um etwas bittet, macht es dem Gegenüber leichter, zuzuhören.")
+    I.fields(["Gespräch mit, Anlass, Datum"])
+    I.h2("1 · Beobachtung oder Bewertung?")
+    I.p("Übersetze deine Bewertung in eine Beobachtung: Was genau hast du gesehen oder gehört, wann, wie oft?", 60)
+    I.grid(["Meine Bewertung (z. B. «Sie ist unzuverlässig.»)", "Meine Beobachtung (z. B. «Sie hat zweimal das Heft vergessen.»)"], widths=[4819, 4819], height=700, rows=2, sand_first=False)
+    I.h2("2 · Meine Botschaft in vier Schritten")
+    I.grid(["Schritt", "Mein Satz"], widths=[2600, 7038], height=850, body=[
+        ["**Beobachtung**\n«Ich habe bemerkt, dass …»", ""],
+        ["**Gefühl**\n«Ich bin …»", ""],
+        ["**Bedürfnis, Wert**\n«… weil mir wichtig ist, dass …»", ""],
+        ["**Bitte**, konkret und positiv\n«Wärst du bereit, …?»", ""]])
+    I.h2("3 · Empathisch zuhören")
+    I.bullets(["Was beobachtet mein Gegenüber? Was fühlt es? Was ist ihm wichtig? Worum bittet es?",
+               "Wiederholen, was ich verstanden habe: «Du bist enttäuscht, weil dir wichtig war, dass …?»",
+               "Ist meine Bitte wirklich eine Bitte, oder ist sie nicht verhandelbar? Dann klar als Entscheidung benennen."])
+    I.lines(2)
+    I.source("Nach Rosenberg, 2019, S. 9–39 und Anhang; aktives Zuhören nach Jungmann & Reichenbach, 2020, S. 42.")
+
+
+def bz6(I):
+    I.kicker(f"Instrument {I.nr}"); I.title("Präsenz statt Machtkampf")
+    I.sub("Auf eine Grenzverletzung im Sinne der Neuen Autorität reagieren: verankert, beharrlich und ohne Eskalation.")
+    I.p("Die Neue Autorität beruht nicht auf Distanz und Kontrolle, sondern auf **Präsenz, Selbstkontrolle, Unterstützung und Beharrlichkeit**. Ziel ist nicht, zu gewinnen, sondern dranzubleiben.")
+    I.fields(["Situation, Beteiligte, Datum"])
+    I.grid(["Element", "Leitfrage", "Mein Plan"], widths=[2200, 3500, 3938], height=900, body=[
+        ["**Aufschieben**\n«Schmiede das Eisen, wenn es kalt ist.»", "Was sage ich im Moment, um nicht impulsiv zu reagieren? (z. B. «Das akzeptiere ich nicht. Ich komme darauf zurück.»)", ""],
+        ["**Selbstkontrolle**", "Was kann ich kontrollieren (mich selbst), was nicht (das Kind)? Welche Kontrollbotschaften lasse ich weg?", ""],
+        ["**Ankündigung**", "Was teile ich dem Kind ruhig und klar mit: was nicht mehr akzeptiert wird und dass ich mir Unterstützung hole?", ""],
+        ["**Unterstützung**\nvom «Ich» zum «Wir»", "Wen beziehe ich ein (Kolleginnen, Klassenlehrperson, Schulleitung, Eltern)? Wie mache ich das transparent?", ""],
+        ["**Präsenz**", "Wie zeige ich, dass ich da bleibe und das Kind nicht aufgebe, auch nach dem Konflikt?", ""],
+        ["**Beharrlichkeit**", "Woran bleibe ich in den nächsten Wochen dran? Woran merke ich Fortschritte?", ""]])
+    I.box("Merke", "Präsenz und Selbstkontrolle verändern das Kind nicht direkt, aber sie geben der Lehrperson Gewicht und Halt. Wachsame Sorge heisst: aufmerksam bleiben, ohne zu spionieren.")
+    I.source("Nach Omer, 2021, S. 14–19, 23–27; Übertragung auf die Schule eigene Umsetzung.")
+
+
+def bz7(I):
+    I.kicker(f"Instrument {I.nr}"); I.title("Wenn ein Kind es mir schwer macht")
+    I.sub("Verhalten anders lesen und Gegen-Erfahrungen planen, statt Erwartungen zu bestätigen.")
+    I.p("Kinder mit belasteten Beziehungserfahrungen lösen oft genau die Reaktion aus, die sie erwarten, zum Beispiel Ärger oder Zurückweisung. Damit sich ihr Bild von Erwachsenen verändern kann, brauchen sie **Gegen-Erfahrungen**: Erwachsene, die verlässlich, feinfühlig und klar bleiben. Bindungsmuster sind hier eine Denkhilfe, keine Diagnose.")
+    I.fields(["Kind (Kürzel), Klasse, Datum"])
+    I.h2("1 · Beobachten statt deuten")
+    I.grid(["Wann, wobei, mit wem?", "Was tut das Kind? (beschreiben)", "Wie reagiere ich meistens?"], widths=[2400, 3800, 3438], height=620, rows=3, sand_first=False)
+    I.h2("2 · Hypothesen")
+    I.fields(["Welche Schwierigkeit **hat** das Kind (nicht: macht es)?", "In welchem Kontext ergibt sein Verhalten Sinn?", "Welche Erwartung an Erwachsene könnte dahinter stehen?  ☐ Nähe ist gefährlich   ☐ Erwachsene sind unberechenbar   ☐ Niemand ist sicher   ☐ anderes"], 4200)
+    I.h2("3 · Gegen-Erfahrungen planen")
+    I.grid(["Ebene", "Was ich anbiete", "Beispiele"], widths=[1900, 3900, 3838], height=780, body=[
+        ["**Ich als Lehrperson**", "", "Beziehung über die Sache · feste Zeit pro Tag · Abmachungen einhalten · bei Wut Grenzen setzen statt zurückweisen"],
+        ["**Mitschülerinnen und Mitschüler**", "", "Partnerarbeit · Mentorin oder Mentor · Verantwortung für eine Aufgabe"],
+        ["**Aufgaben und Abläufe**", "", "klare Struktur · kleine Schritte · Wechsel früh ankündigen · Abwesenheit rasch bemerken"]])
+    I.fields(["Mit wem bespreche ich das? (Team, Schulsozialarbeit, Eltern)", "Überprüfen am"], 4200)
+    I.source("Nach Jungmann & Reichenbach, 2020, S. 39, 127, 141–147 (nach Julius, 2002, und Geddes, 2007); Mosell, 2016, S. 7–8; Nohl nach Kuhlmann, 2013, S. 136; Juul & Jensen, 2019, S. 126–127.")
+
+
+def bz8(I):
+    I.kicker(f"Instrument {I.nr}"); I.title("Beziehungs-Check")
+    I.sub("Acht Fragen, um zu prüfen, wie gut die Beziehungen in einer Klasse tragen.")
+    I.fields(["Klasse, Stufe, Datum"])
+    I.checklist(["**1 Kennen:** Weiss ich von jedem Kind mindestens etwas, das es ausserhalb der Schule interessiert?",
+                 "**2 Zutrauen:** Traue ich allen Lernenden etwas zu, und merken sie das an meinem Verhalten?",
+                 "**3 Verlässlichkeit:** Gibt es verlässliche Rituale, und halte ich meine Abmachungen ein?",
+                 "**4 Grenzen:** Sind meine Grenzen bei Nähe und Distanz klar, ohne dass ich Kinder zurückweise oder kränke?",
+                 "**5 Sprache:** Beschreibe ich Verhalten, statt Kinder zu etikettieren, auch wenn ich mich ärgere?",
+                 "**6 Schwierige Beziehungen:** Habe ich für Kinder, die es mir schwer machen, eine Idee für eine Gegen-Erfahrung?",
+                 "**7 Stille Kinder:** Habe ich auch die stillen, zurückgezogenen Kinder im Blick, nicht nur die lauten?",
+                 "**8 Ich selbst:** Weiss ich, wo ich Unterstützung hole, und sorge ich für mich?"])
+    I.h2("Eine Sache, die ich angehe")
+    I.lines(3)
+    I.tip("Tipp für Praktika: Führe in der ersten Woche die Beziehungslandkarte (Instrument 1) und notiere zu jedem Kind ein Interesse. Vergleiche am Ende des Praktikums, bei wem sich etwas verändert hat.")
+    I.source("Eigene Synthese aus den Quellen der Seite «Beziehungen aufbauen» (u. a. Hagenauer & Raufelder, 2022; Jungmann & Reichenbach, 2020; Juul & Jensen, 2019; Seichter, 2017; Rosenberg, 2019; Omer, 2021; Mosell, 2016).")
+
+
+BEZ = ("Beziehungen aufbauen", "beziehungen", "Instrumente_Beziehungen_aufbauen", [
+    ("BZ1_Beziehungslandkarte", "Beziehungslandkarte meiner Klasse", "", bz1),
+    ("BZ2_Fragen-aus-Kindersicht", "Fragen aus der Sicht des Kindes", "", bz2),
+    ("BZ3_Startwochen-Planer", "Die ersten Wochen planen", "", bz3),
+    ("BZ4_Naehe-Distanz-Reflexion", "Nähe und Distanz in einer Situation", "", bz4),
+    ("BZ5_GFK-Gespraech", "Ein schwieriges Gespräch vorbereiten", "", bz5),
+    ("BZ6_Praesenz-Plan", "Präsenz statt Machtkampf", "", bz6),
+    ("BZ7_Gegen-Erfahrung", "Wenn ein Kind es mir schwer macht", "", bz7),
+    ("BZ8_Beziehungs-Check", "Beziehungs-Check", "", bz8)])
+
+THEMEN = [DIG, BEU, KON, BEZ]

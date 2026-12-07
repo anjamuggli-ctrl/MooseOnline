@@ -497,6 +497,17 @@ THEMA_KON = f"""      <a class="plan thema entile" href="konflikte.html"><div cl
         <ul><li>Konflikt, Aggression, Gewalt und Mobbing unterscheiden</li><li>Cybermobbing erkennen und rechtlich einordnen</li><li>Rollen in der Gruppe und der Mobbingprozess</li><li>Soziales Verhalten von Zyklus 1 bis Zyklus 3</li><li>Prävention, Programme und No Blame Approach</li><li>Intervention, Elternarbeit und ein Klassen-Check</li></ul>
         <span class="go">Zum Thema →</span></a>"""
 
+BEZ_ART = ('<svg viewBox="0 0 220 120" aria-hidden="true"><g fill="none" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.4">'
+    '<circle cx="58" cy="42" r="14" fill="#fff" stroke="#3f5d4a"/><path d="M32 106 c0 -26 11 -38 26 -38 s26 12 26 38" fill="#e7ede6" stroke="#3f5d4a"/>'
+    '<circle cx="164" cy="52" r="11" fill="#fff" stroke="#a8682f"/><path d="M144 106 c0 -20 9 -30 20 -30 s20 10 20 30" fill="#f6ebdc" stroke="#a8682f"/>'
+    '<path d="M84 78 C 104 50, 126 50, 142 74" stroke="#cdc6b6" stroke-dasharray="2 7"/>'
+    '<path d="M84 92 C 104 70, 126 70, 142 88" stroke="#3f5d4a" stroke-width="3"/></g>'
+    '<path d="M113 32 c-4 -6 -13 -4 -13 3 c0 6 8 10 13 15 c5 -5 13 -9 13 -15 c0 -7 -9 -9 -13 -3 z" fill="#9b4d5e"/></svg>')
+THEMA_BEZ = f"""      <a class="plan thema entile" href="beziehungen.html"><div class="thema-art">{BEZ_ART}</div><span class="badge live">Neu</span><h3>Beziehungen aufbauen</h3>
+        <p>Ohne Beziehung kein Lernen, aber eine pädagogische Beziehung ist auch keine Freundschaft: Hier geht es darum, was sie ausmacht, wie Nähe und Distanz in Balance bleiben und wie Lehrpersonen Beziehungen im Alltag gestalten, auch zu Kindern, die es ihnen schwer machen. Die Seite verbindet Nohl, Buber und Korczak mit Bindungsforschung, Juul, Omer, Rosenberg und Helsper.</p>
+        <ul><li>Warum Beziehung für Lernen und Wohlbefinden zählt</li><li>Pädagogischer Bezug, Erziehungsstile und Bindung</li><li>Nähe und Distanz: pädagogischer Takt und Antinomien</li><li>Gleichwürdigkeit, Präsenz und Neue Autorität</li><li>Gewaltfreie Kommunikation und Gegen-Erfahrungen</li><li>Acht Instrumente und ein Beziehungs-Check</li></ul>
+        <span class="go">Zum Thema →</span></a>"""
+
 GAME_PT_ART = ('<svg viewBox="0 0 220 120" aria-hidden="true"><rect x="40" y="10" width="140" height="100" rx="10" fill="#f6ebdc" stroke="#2f3a32" stroke-width="2.5"/>'
     '<rect x="62" y="30" width="96" height="60" rx="6" fill="#cfe3c4" stroke="#3f5d4a" stroke-width="1.5"/>'
     '<g stroke="#2f3a32" stroke-width="1.2" fill="#fff"><rect x="44" y="14" width="16" height="14" rx="2"/><rect x="62" y="14" width="16" height="14" rx="2"/><rect x="80" y="14" width="16" height="14" rx="2"/><rect x="98" y="14" width="16" height="14" rx="2"/><rect x="116" y="14" width="16" height="14" rx="2"/><rect x="134" y="14" width="16" height="14" rx="2"/><rect x="160" y="14" width="16" height="14" rx="2"/>'
@@ -532,6 +543,7 @@ area("didaktik.html", "Pädagogik", "",
       THEMA_DIG,
       THEMA_BEU,
       THEMA_KON,
+      THEMA_BEZ,
       THEMA_INSTR], cols="grid2 themen",
      bar=("Theorie trifft Praxis", ["Hier findest du Zusammenfassungen zu pädagogischen und didaktischen Theorien und Konzepten. Sie stützen sich auf wissenschaftlich fundierte Quellen, die jeweils angegeben sind.",
           "Verknüpfungen und Handlungsansätze zeigen, was die Theorie für den Unterrichtsalltag bedeutet. Teilweise gibt es dazu Instrumente für die Praxis."], 1))
@@ -613,6 +625,17 @@ page("konflikte.html", "Umgang mit Konflikten, Gewalt und Mobbing – MuggliOnli
   </section>
 </main>""", active="didaktik.html", description="Umgang mit Konflikten, Gewalt und Mobbing: Konflikt und Mobbing unterscheiden, Cybermobbing, Rollen in der Gruppe, Mobbingprozess, Entwicklung von Zyklus 1 bis 3, Prävention, FAUSTLOS, Be-Prox, No Blame Approach, Intervention und Elternarbeit, wissenschaftlich fundiert.")
 
+# ---------------- Pädagogik: Thema Beziehungen aufbauen ----------------
+ACTIVE["beziehungen.html"] = "didaktik.html"
+BEZ_BODY = "".join((B / "beziehungen" / f).read_text() for f in sorted(p.name for p in (B / "beziehungen").glob("*.html")))
+page("beziehungen.html", "Beziehungen aufbauen – MuggliOnline", f"""<main class="wrap">
+{hero('<a href="didaktik.html">Pädagogik</a> › Beziehungen aufbauen', "Pädagogik · Thema", "Beziehungen aufbauen", "Wie viel Nähe, wie viel Distanz, und was trägt im Alltag? Theorien, Konzepte, Spannungsfelder und Handlungsmöglichkeiten für die Praxis.")}
+  <section class="section">
+{einleitung("Worum es geht", ["Lernen geschieht in Beziehungen. Eine gute Beziehung zwischen Lehrperson und Lernenden hängt mit Motivation, Verhalten und Leistung zusammen und mit dem Wohlbefinden der Lehrpersonen. Zugleich ist die pädagogische Beziehung eine besondere: Sie ist nicht frei gewählt, sie ist ungleich verteilt, und sie verlangt eine ständige Balance zwischen Nähe und Distanz.", "Diese Seite klärt zuerst, was eine pädagogische Beziehung ausmacht, vom pädagogischen Bezug über Erziehungsstile bis zur Bindungs- und Selbstbestimmungstheorie. Dann zeigt sie, warum Nähe und Distanz zusammengehören und wie sich Beziehungen mit dem Alter verändern, und stellt Haltungen, Modelle und Gesprächsformen für den Alltag vor, von der Gleichwürdigkeit über die Neue Autorität bis zur Gewaltfreien Kommunikation. Du kannst sie von oben nach unten durcharbeiten oder über das Inhaltsverzeichnis springen."], 1)}
+<!--BODY:beziehungen-->{BEZ_BODY}<!--/BODY-->
+  </section>
+</main>""", active="didaktik.html", description="Beziehungen aufbauen: Bedeutung der Lehrer-Schüler-Beziehung, pädagogischer Bezug nach Nohl, Buber und Korczak, Erziehungsstile, Bindung, Nähe und Distanz, Antinomien, Gleichwürdigkeit, Neue Autorität, Gewaltfreie Kommunikation und Gegen-Erfahrungen, wissenschaftlich fundiert.")
+
 # ---------------- Pädagogik: Instrumente ----------------
 ACTIVE["instrumente.html"] = "didaktik.html"
 INSTRUMENTE = [
@@ -684,6 +707,16 @@ INSTRUMENTE = [
       ("Elterngespräch bei Mobbing vorbereiten", "KO6_Elterngespraech"),
       ("Cybermobbing: Was ich tun kann", "KO7_Cybermobbing-Lernende"),
       ("Klassen-Check gegen Mobbing", "KO8_Klassen-Check")]),
+    ("Beziehungen aufbauen", "beziehungen.html", BEZ_ART,
+     ("downloads/beziehungen/Instrumente_Beziehungen_aufbauen", "Alle 8 Instrumente in einer Datei"),
+     [("Beziehungslandkarte meiner Klasse", "BZ1_Beziehungslandkarte"),
+      ("Fragen aus der Sicht des Kindes", "BZ2_Fragen-aus-Kindersicht"),
+      ("Die ersten Wochen planen", "BZ3_Startwochen-Planer"),
+      ("Nähe und Distanz in einer Situation", "BZ4_Naehe-Distanz-Reflexion"),
+      ("Ein schwieriges Gespräch vorbereiten (GFK)", "BZ5_GFK-Gespraech"),
+      ("Präsenz statt Machtkampf", "BZ6_Praesenz-Plan"),
+      ("Wenn ein Kind es mir schwer macht", "BZ7_Gegen-Erfahrung"),
+      ("Beziehungs-Check für die Klasse", "BZ8_Beziehungs-Check")]),
 ]
 def instr_kachel(titel, href, art, alle, liste):
     ordner = href.replace(".html", "").replace("lernbegleitung", "lernbegleitung")
@@ -709,7 +742,7 @@ page("instrumente.html", "Instrumente – MuggliOnline", f"""<main class="wrap">
 {chr(10).join(instr_kachel(*k) for k in INSTRUMENTE)}
     </div>
   </section>
-</main>""", active="didaktik.html", description="Gratis Instrumente für Praktikum und Unterricht, geordnet nach Handlungskompetenz: Lernprozesse begleiten, Lernvoraussetzungen berücksichtigen, Lernen analysieren, Lerngespräche führen, Lernen und Digitalität, Beurteilung sowie Konflikte, Gewalt und Mobbing.")
+</main>""", active="didaktik.html", description="Gratis Instrumente für Praktikum und Unterricht, geordnet nach Handlungskompetenz: Lernprozesse begleiten, Lernvoraussetzungen berücksichtigen, Lernen analysieren, Lerngespräche führen, Lernen und Digitalität, Beurteilung, Konflikte, Gewalt und Mobbing sowie Beziehungen aufbauen.")
 
 # ---------------- Lernende: Klassen ----------------
 EXAM_ART = ('<svg viewBox="0 0 220 120" aria-hidden="true"><path d="M0 120 L0 98 L60 82 L110 96 L170 76 L220 90 L220 120 Z" fill="#cfdacd"/>'
